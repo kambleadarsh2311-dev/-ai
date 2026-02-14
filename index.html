@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DreamChess AI</title>
+</head>
+<body>
+  <h2>DreamChess GPT</h2>
+  <input type="text" id="userInput" placeholder="Ask something..." />
+  <button onclick="send()">Send</button>
+  <p id="response"></p>
+
+<script>
+async function send() {
+  let input = document.getElementById("userInput").value;
+
+  let res = await fetch("http://localhost:11434/api/generate", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      model: "llama3",
+      prompt: input
+    })
+  });
+
+  let data = await res.json();
+  document.getElementById("response").innerText = data.response;
+}
+</script>
+</body>
+</html>
